@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparativo Ayuntamientos 2021 · 2024 · Coahuila</title>
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --paper-2:#EFEADD;
+    --ink:#1E1B16;
+    --ink-soft:#5B5548;
+    --rule:#D9D2C0;
+    --gold:#A9822F;
+    --c-pripdudc:#B4342F;
+    --c-ptmorena:#7A2340;
+    --c-pan:#215184;
+    --c-pvem:#2F7A4F;
+    --c-mc:#D98A2B;
+    --c-ind:#6E6A5E;
+    --c-nr:#B7AF9B;
+    --c-otros:#8B5E34;
+    --y21:#8B8168;
+    --y24:#1E1B16;
+    --up:#2F7A4F;
+    --down:#B4342F;
+    --card:#FFFDF8;
+    --shadow: 0 1px 0 rgba(30,27,22,0.06);
+    --line21:#2E8B3E;
+    --line24:#D32F2F;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family: 'Iowan Old Style','Georgia',serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .sans{font-family:'Helvetica Neue',Arial,sans-serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px 80px;}
+
+  header.masthead{
+    border-bottom:3px solid var(--ink);
+    padding:38px 0 18px;
+    margin-bottom:6px;
+  }
+  .eyebrow{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.16em;
+    font-size:11px;
+    color:var(--gold);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  h1.title{
+    font-size:clamp(30px,4.6vw,52px);
+    line-height:1.05;
+    margin:0 0 8px;
+    font-weight:400;
+    letter-spacing:-0.01em;
+  }
+  h1.title em{font-style:italic;color:var(--gold);}
+  .subtitle{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    max-width:660px;
+    line-height:1.5;
+  }
+  .legend-years{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin-top:16px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .legend-years .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;}
+
+  .kpis{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    border-bottom:1px solid var(--rule);
+    margin-bottom:38px;
+  }
+  .kpi{padding:20px 16px;border-left:1px solid var(--rule);}
+  .kpi:first-child{border-left:none;}
+  .kpi .lbl{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);
+    margin-bottom:6px;
+  }
+  .kpi .rows{display:flex;flex-direction:column;gap:2px;}
+  .kpi .row{display:flex;justify-content:space-between;gap:8px;font-size:15px;}
+  .kpi .row .y{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;color:var(--ink-soft);}
+  .kpi .delta{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:11.5px;font-weight:700;margin-top:6px;
+  }
+  .delta.up{color:var(--up);}
+  .delta.down{color:var(--down);}
+
+  section{margin-bottom:52px;}
+  h2.sec-title{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;
+    margin:0 0 4px;display:flex;align-items:baseline;gap:10px;
+  }
+  h2.sec-title::after{content:"";flex:1;height:1px;background:var(--rule);}
+  .sec-note{
+    font-family:'Helvetica Neue',Arial,sans-serif;
+    font-size:12.5px;color:var(--ink-soft);margin:0 0 20px;
+  }
+
+  /* Grouped bloc comparison bars */
+  .cmp-list{display:flex;flex-direction:column;gap:16px;}
+  .cmp-row{display:grid;grid-template-columns:190px 1fr 150px;align-items:center;gap:14px;}
+  .cmp-name{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;}
+  .cmp-bars{display:flex;flex-direction:column;gap:4px;}
+  .cmp-track{background:var(--paper-2);height:16px;position:relative;border:1px solid var(--rule);}
+  .cmp-fill{height:100%;}
+  .cmp-fill.y21{opacity:.55;}
+  .cmp-nums{
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:11.5px;text-align:right;
+    display:flex;flex-direction:column;gap:2px;
+  }
+  .cmp-nums .d{font-weight:700;}
+
+  .card{background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);padding:22px;}
+
+  /* Alternancia list */
+  .alt-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:2px;background:var(--rule);border:1px solid var(--rule);
+  }
+  .alt-cell{background:var(--card);padding:13px 14px;cursor:pointer;transition:background .15s;}
+  .alt-cell:hover{background:var(--paper-2);}
+  .alt-cell .an{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;margin-bottom:4px;}
+  .alt-cell .flow{
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;
+    display:flex;align-items:center;gap:6px;color:var(--ink-soft);
+  }
+  .swatch{width:9px;height:9px;display:inline-block;border-radius:1px;}
+
+  table{width:100%;border-collapse:collapse;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;}
+  thead th{
+    text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);
+    padding:8px 9px;border-bottom:2px solid var(--ink);cursor:pointer;user-select:none;white-space:nowrap;
+  }
+  thead th.num, td.num{text-align:right;}
+  thead th:hover{color:var(--ink);}
+  tbody td{padding:8px 9px;border-bottom:1px solid var(--rule);}
+  tbody tr:hover{background:var(--paper-2);}
+  td.num{font-variant-numeric:tabular-nums;}
+  .pill{display:inline-block;padding:2px 7px;font-size:10px;font-weight:700;color:#fff;}
+  #search{
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;padding:9px 12px;
+    border:1px solid var(--rule);background:var(--card);width:100%;margin-bottom:12px;
+  }
+  #search:focus{outline:2px solid var(--gold);outline-offset:-1px;}
+  .table-wrap{max-height:560px;overflow-y:auto;border:1px solid var(--rule);}
+  .table-wrap table{margin:0;}
+  .table-wrap thead th{position:sticky;top:0;background:var(--card);z-index:2;}
+  .tag-up{color:var(--up);font-weight:700;}
+  .tag-down{color:var(--down);font-weight:700;}
+
+
+  .line-card{background:var(--card);border:1px solid var(--rule);padding:14px 14px 8px;box-shadow:var(--shadow);position:relative;}
+  .line-legend{display:flex;gap:22px;flex-wrap:wrap;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;color:var(--ink-soft);margin:0 0 6px 4px;}
+  .line-legend .sw{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:7px;position:relative;}
+  .line-legend .sw::after{content:'';position:absolute;left:7px;top:-6px;width:8px;height:8px;border-radius:50%;background:inherit;border:2px solid currentColor;background:var(--card);}
+  .line-legend .l21{color:var(--line21);} .line-legend .l24{color:var(--line24);}
+  #lineSvg{width:100%;height:auto;display:block;}
+  #lineSvg text{font-family:'Helvetica Neue',Arial,sans-serif;}
+  .line-tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11.5px;padding:7px 10px;line-height:1.5;opacity:0;transition:opacity .12s;white-space:nowrap;z-index:5;}
+
+  footer{
+    border-top:1px solid var(--rule);padding-top:16px;margin-top:10px;
+    font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;color:var(--ink-soft);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div class="eyebrow sans">Instituto Electoral · Coahuila de Zaragoza</div>
+    <h1 class="title">Ayuntamientos <em>2021</em> vs <em>2024</em></h1>
+    <div class="subtitle sans">Comparativo estatal y municipio por municipio de los dos procesos electorales de ayuntamientos en Coahuila. Los bloques de 2021 se normalizaron a las coaliciones vigentes en 2024 (PRI‑PRD‑UDC y PT‑MORENA) para hacerlos comparables.</div>
+    <div class="legend-years">
+      <span><span class="dot" style="background:var(--y21);"></span>2021</span>
+      <span><span class="dot" style="background:var(--y24);"></span>2024</span>
+    </div>
+  </header>
+
+  <div class="kpis sans" id="kpis"></div>
+
+  <section>
+    <h2 class="sec-title">Fuerza por bloque · estatal</h2>
+    <p class="sec-note">Barra clara = 2021 (normalizado) · barra oscura = 2024. Porcentaje sobre el total de votos válidos de cada año.</p>
+    <div class="cmp-list" id="cmpList"></div>
+  </section>
+
+
+  <section>
+    <h2 class="sec-title">Municipios con alternancia</h2>
+    <p class="sec-note" id="alt-note"></p>
+    <div class="alt-grid" id="altGrid"></div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">Tabla comparativa · 38 municipios</h2>
+    <p class="sec-note">Ordena por columna o busca un municipio. La columna Δ Participación muestra el cambio en puntos porcentuales de 2021 a 2024.</p>
+    <input id="search" class="sans" type="text" placeholder="Buscar municipio…">
+    <div class="table-wrap">
+      <table>
+        <thead><tr id="theadRow"></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title">Votos por bloque · 2021 vs 2024</h2>
+    <p class="sec-note" id="lineNote"></p>
+    <div class="line-card">
+      <div class="line-legend"><span class="l21"><span class="sw" style="border-color:var(--line21)"></span>2021</span><span class="l24"><span class="sw" style="border-color:var(--line24)"></span>2024</span></div>
+      <svg id="lineSvg" role="img" aria-label="Gráfico de líneas de votos por bloque, 2021 contra 2024"></svg>
+      <div class="line-tip" id="lineTip"></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Fuente: actas de casilla, ayuntamientos 2021 y 2024, Coahuila.</span>
+    <span>2021: PRI‑PRD‑UDC = PRI+PRD+UDC · PT‑MORENA = PT+MORENA (sin coalición formal ese año).</span>
+    <span id="openCounter"></span>
+  </footer>
+
+</div>
+
+<script id="data-json" type="application/json">{"bloc_comparison": [{"bloque": "PRI-PRD-UDC", "votos_2021": 551750, "pct_2021": 42.36, "votos_2024": 722037, "pct_2024": 46.33, "delta_pct": 3.97}, {"bloque": "PT-MORENA", "votos_2021": 433662, "pct_2021": 33.3, "votos_2024": 578144, "pct_2024": 37.1, "delta_pct": 3.8}, {"bloque": "PAN", "votos_2021": 164409, "pct_2021": 12.62, "votos_2024": 67853, "pct_2024": 4.35, "delta_pct": -8.27}, {"bloque": "PVEM", "votos_2021": 45343, "pct_2021": 3.48, "votos_2024": 65507, "pct_2024": 4.2, "delta_pct": 0.72}, {"bloque": "MC", "votos_2021": 23755, "pct_2021": 1.82, "votos_2024": 62950, "pct_2024": 4.04, "delta_pct": 2.22}, {"bloque": "Cand. Independientes", "votos_2021": 14487, "pct_2021": 1.11, "votos_2024": 7540, "pct_2024": 0.48, "delta_pct": -0.63}, {"bloque": "No registrados", "votos_2021": 476, "pct_2021": 0.04, "votos_2024": 563, "pct_2024": 0.04, "delta_pct": 0.0}, {"bloque": "Otros (PES+RSP+FXM)", "votos_2021": 44235, "pct_2021": 3.4, "votos_2024": 0, "pct_2024": 0.0, "delta_pct": -3.4}], "municipios": [{"nombre": "Abasolo", "casillas_2021": 3, "casillas_2024": 3, "lista_2021": 1279, "lista_2024": 1336, "votos_2021": 1092, "votos_2024": 1099, "participacion_2021": 85.4, "participacion_2024": 82.3, "delta_participacion": -3.1, "ganador_2021": "PT-MORENA", "ganador_2024": "PRI-PRD-UDC", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 360, "PT-MORENA": 505, "PAN": 214, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 1, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 555, "PT-MORENA": 527, "PAN": 0, "PVEM": 1, "MC": 0, "Cand. Independientes": 0, "No registrados": 1, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Acuña", "casillas_2021": 192, "casillas_2024": 213, "lista_2021": 118964, "lista_2024": 130101, "votos_2021": 60867, "votos_2024": 71636, "participacion_2021": 51.2, "participacion_2024": 55.1, "delta_participacion": 3.9, "ganador_2021": "PT-MORENA", "ganador_2024": "PRI-PRD-UDC", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 18873, "PT-MORENA": 25512, "PAN": 3719, "PVEM": 9408, "MC": 636, "Cand. Independientes": 599, "No registrados": 14, "Otros (PES+RSP+FXM)": 881}, "bloques_2024": {"PRI-PRD-UDC": 47023, "PT-MORENA": 16745, "PAN": 426, "PVEM": 4005, "MC": 1134, "Cand. Independientes": 0, "No registrados": 15, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Allende", "casillas_2021": 33, "casillas_2024": 34, "lista_2021": 18447, "lista_2024": 19721, "votos_2021": 10940, "votos_2024": 12514, "participacion_2021": 59.3, "participacion_2024": 63.5, "delta_participacion": 4.2, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PT-MORENA", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 5047, "PT-MORENA": 4427, "PAN": 774, "PVEM": 0, "MC": 417, "Cand. Independientes": 0, "No registrados": 2, "Otros (PES+RSP+FXM)": 119}, "bloques_2024": {"PRI-PRD-UDC": 5061, "PT-MORENA": 6731, "PAN": 209, "PVEM": 0, "MC": 252, "Cand. Independientes": 0, "No registrados": 3, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Arteaga", "casillas_2021": 38, "casillas_2024": 41, "lista_2021": 19021, "lista_2024": 21306, "votos_2021": 12308, "votos_2024": 15602, "participacion_2021": 64.7, "participacion_2024": 73.2, "delta_participacion": 8.5, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 7843, "PT-MORENA": 1896, "PAN": 1510, "PVEM": 142, "MC": 149, "Cand. Independientes": 0, "No registrados": 2, "Otros (PES+RSP+FXM)": 516}, "bloques_2024": {"PRI-PRD-UDC": 7414, "PT-MORENA": 6139, "PAN": 559, "PVEM": 820, "MC": 162, "Cand. Independientes": 0, "No registrados": 2, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Candela", "casillas_2021": 4, "casillas_2024": 4, "lista_2021": 1662, "lista_2024": 1631, "votos_2021": 1443, "votos_2024": 1431, "participacion_2021": 86.8, "participacion_2024": 87.7, "delta_participacion": 0.9, "ganador_2021": "PAN", "ganador_2024": "PRI-PRD-UDC", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 563, "PT-MORENA": 113, "PAN": 751, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 754, "PT-MORENA": 73, "PAN": 16, "PVEM": 0, "MC": 545, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Castaños", "casillas_2021": 43, "casillas_2024": 44, "lista_2021": 21394, "lista_2024": 22662, "votos_2021": 12989, "votos_2024": 15310, "participacion_2021": 60.7, "participacion_2024": 67.6, "delta_participacion": 6.9, "ganador_2021": "PT-MORENA", "ganador_2024": "PRI-PRD-UDC", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 5788, "PT-MORENA": 6013, "PAN": 861, "PVEM": 0, "MC": 145, "Cand. Independientes": 0, "No registrados": 1, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 7907, "PT-MORENA": 2277, "PAN": 1636, "PVEM": 2529, "MC": 318, "Cand. Independientes": 0, "No registrados": 153, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Cuatrocienegas", "casillas_2021": 21, "casillas_2024": 22, "lista_2021": 9408, "lista_2024": 9668, "votos_2021": 6341, "votos_2024": 6782, "participacion_2021": 67.4, "participacion_2024": 70.1, "delta_participacion": 2.7, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PAN", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 2779, "PT-MORENA": 1506, "PAN": 1526, "PVEM": 0, "MC": 246, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 219}, "bloques_2024": {"PRI-PRD-UDC": 2299, "PT-MORENA": 309, "PAN": 3879, "PVEM": 0, "MC": 65, "Cand. Independientes": 0, "No registrados": 3, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Escobedo", "casillas_2021": 6, "casillas_2024": 6, "lista_2021": 2458, "lista_2024": 2571, "votos_2021": 1955, "votos_2024": 1922, "participacion_2021": 79.5, "participacion_2024": 74.8, "delta_participacion": -4.7, "ganador_2021": "PT-MORENA", "ganador_2024": "PRI-PRD-UDC", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 937, "PT-MORENA": 954, "PAN": 34, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 818, "PT-MORENA": 563, "PAN": 2, "PVEM": 39, "MC": 473, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Francisco I. Madero", "casillas_2021": 80, "casillas_2024": 83, "lista_2021": 43742, "lista_2024": 45860, "votos_2021": 29657, "votos_2024": 32647, "participacion_2021": 67.8, "participacion_2024": 71.2, "delta_participacion": 3.4, "ganador_2021": "PT-MORENA", "ganador_2024": "PT-MORENA", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 10707, "PT-MORENA": 14467, "PAN": 632, "PVEM": 947, "MC": 0, "Cand. Independientes": 1469, "No registrados": 3, "Otros (PES+RSP+FXM)": 1045}, "bloques_2024": {"PRI-PRD-UDC": 14174, "PT-MORENA": 15610, "PAN": 273, "PVEM": 615, "MC": 760, "Cand. Independientes": 0, "No registrados": 9, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Frontera", "casillas_2021": 101, "casillas_2024": 110, "lista_2021": 61398, "lista_2024": 63587, "votos_2021": 36488, "votos_2024": 40608, "participacion_2021": 59.4, "participacion_2024": 63.9, "delta_participacion": 4.5, "ganador_2021": "PT-MORENA", "ganador_2024": "PT-MORENA", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 12149, "PT-MORENA": 13354, "PAN": 6563, "PVEM": 299, "MC": 280, "Cand. Independientes": 0, "No registrados": 5, "Otros (PES+RSP+FXM)": 3322}, "bloques_2024": {"PRI-PRD-UDC": 14048, "PT-MORENA": 23018, "PAN": 1207, "PVEM": 676, "MC": 683, "Cand. Independientes": 0, "No registrados": 4, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "General Cepeda", "casillas_2021": 20, "casillas_2024": 20, "lista_2021": 9384, "lista_2024": 9817, "votos_2021": 7176, "votos_2024": 7698, "participacion_2021": 76.5, "participacion_2024": 78.4, "delta_participacion": 1.9, "ganador_2021": "PAN", "ganador_2024": "PRI-PRD-UDC", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 2801, "PT-MORENA": 521, "PAN": 3495, "PVEM": 158, "MC": 50, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 4149, "PT-MORENA": 558, "PAN": 2656, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 7, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Guerrero", "casillas_2021": 5, "casillas_2024": 5, "lista_2021": 1805, "lista_2024": 1890, "votos_2021": 1328, "votos_2024": 1415, "participacion_2021": 73.6, "participacion_2024": 74.9, "delta_participacion": 1.3, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 961, "PT-MORENA": 0, "PAN": 338, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 1, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 752, "PT-MORENA": 380, "PAN": 261, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Hidalgo", "casillas_2021": 3, "casillas_2024": 3, "lista_2021": 1303, "lista_2024": 1416, "votos_2021": 1066, "votos_2024": 1106, "participacion_2021": 81.8, "participacion_2024": 78.1, "delta_participacion": -3.7, "ganador_2021": "PVEM", "ganador_2024": "MC", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 378, "PT-MORENA": 234, "PAN": 64, "PVEM": 381, "MC": 0, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 392, "PT-MORENA": 0, "PAN": 0, "PVEM": 207, "MC": 500, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Jimenez", "casillas_2021": 16, "casillas_2024": 19, "lista_2021": 8266, "lista_2024": 8917, "votos_2021": 5109, "votos_2024": 5312, "participacion_2021": 61.8, "participacion_2024": 59.6, "delta_participacion": -2.2, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 2453, "PT-MORENA": 2317, "PAN": 90, "PVEM": 101, "MC": 0, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 53}, "bloques_2024": {"PRI-PRD-UDC": 2559, "PT-MORENA": 1919, "PAN": 0, "PVEM": 0, "MC": 639, "Cand. Independientes": 0, "No registrados": 2, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Juarez", "casillas_2021": 4, "casillas_2024": 4, "lista_2021": 1401, "lista_2024": 1398, "votos_2021": 1133, "votos_2024": 1067, "participacion_2021": 80.9, "participacion_2024": 76.3, "delta_participacion": -4.6, "ganador_2021": "PAN", "ganador_2024": "PRI-PRD-UDC", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 360, "PT-MORENA": 40, "PAN": 402, "PVEM": 0, "MC": 320, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 518, "PT-MORENA": 78, "PAN": 446, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Lamadrid", "casillas_2021": 4, "casillas_2024": 4, "lista_2021": 1619, "lista_2024": 1647, "votos_2021": 1382, "votos_2024": 1341, "participacion_2021": 85.4, "participacion_2024": 81.4, "delta_participacion": -4.0, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 668, "PT-MORENA": 174, "PAN": 505, "PVEM": 0, "MC": 19, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 671, "PT-MORENA": 76, "PAN": 458, "PVEM": 98, "MC": 7, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Matamoros", "casillas_2021": 143, "casillas_2024": 151, "lista_2021": 83745, "lista_2024": 87728, "votos_2021": 56936, "votos_2024": 63080, "participacion_2021": 68.0, "participacion_2024": 71.9, "delta_participacion": 3.9, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 27600, "PT-MORENA": 17188, "PAN": 746, "PVEM": 5452, "MC": 723, "Cand. Independientes": 38, "No registrados": 4, "Otros (PES+RSP+FXM)": 4092}, "bloques_2024": {"PRI-PRD-UDC": 30720, "PT-MORENA": 27163, "PAN": 710, "PVEM": 1331, "MC": 735, "Cand. Independientes": 0, "No registrados": 1, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Monclova", "casillas_2021": 295, "casillas_2024": 303, "lista_2021": 174496, "lista_2024": 180877, "votos_2021": 98130, "votos_2024": 116823, "participacion_2021": 56.2, "participacion_2024": 64.6, "delta_participacion": 8.4, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 30642, "PT-MORENA": 18931, "PAN": 30636, "PVEM": 639, "MC": 1921, "Cand. Independientes": 0, "No registrados": 16, "Otros (PES+RSP+FXM)": 13874}, "bloques_2024": {"PRI-PRD-UDC": 62944, "PT-MORENA": 29700, "PAN": 13951, "PVEM": 5577, "MC": 1457, "Cand. Independientes": 0, "No registrados": 9, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Morelos", "casillas_2021": 12, "casillas_2024": 13, "lista_2021": 6873, "lista_2024": 7467, "votos_2021": 4295, "votos_2024": 4748, "participacion_2021": 62.5, "participacion_2024": 63.6, "delta_participacion": 1.1, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 1705, "PT-MORENA": 1525, "PAN": 858, "PVEM": 0, "MC": 40, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 120}, "bloques_2024": {"PRI-PRD-UDC": 2915, "PT-MORENA": 1337, "PAN": 131, "PVEM": 183, "MC": 46, "Cand. Independientes": 0, "No registrados": 1, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Muzquiz", "casillas_2021": 97, "casillas_2024": 100, "lista_2021": 54855, "lista_2024": 56547, "votos_2021": 34579, "votos_2024": 37352, "participacion_2021": 63.0, "participacion_2024": 66.1, "delta_participacion": 3.1, "ganador_2021": "PT-MORENA", "ganador_2024": "PRI-PRD-UDC", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 13176, "PT-MORENA": 18787, "PAN": 1040, "PVEM": 219, "MC": 413, "Cand. Independientes": 0, "No registrados": 3, "Otros (PES+RSP+FXM)": 362}, "bloques_2024": {"PRI-PRD-UDC": 20999, "PT-MORENA": 13176, "PAN": 248, "PVEM": 218, "MC": 1025, "Cand. Independientes": 0, "No registrados": 21, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Nadadores", "casillas_2021": 12, "casillas_2024": 12, "lista_2021": 5013, "lista_2024": 5124, "votos_2021": 3758, "votos_2024": 3761, "participacion_2021": 75.0, "participacion_2024": 73.4, "delta_participacion": -1.6, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 1506, "PT-MORENA": 771, "PAN": 1385, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 55}, "bloques_2024": {"PRI-PRD-UDC": 1782, "PT-MORENA": 810, "PAN": 601, "PVEM": 402, "MC": 55, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Nava", "casillas_2021": 39, "casillas_2024": 42, "lista_2021": 23050, "lista_2024": 25730, "votos_2021": 13369, "votos_2024": 15955, "participacion_2021": 58.0, "participacion_2024": 62.0, "delta_participacion": 4.0, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PT-MORENA", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 4476, "PT-MORENA": 4409, "PAN": 3710, "PVEM": 165, "MC": 344, "Cand. Independientes": 0, "No registrados": 3, "Otros (PES+RSP+FXM)": 84}, "bloques_2024": {"PRI-PRD-UDC": 4776, "PT-MORENA": 10246, "PAN": 162, "PVEM": 121, "MC": 160, "Cand. Independientes": 0, "No registrados": 4, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Ocampo", "casillas_2021": 19, "casillas_2024": 19, "lista_2021": 7105, "lista_2024": 7137, "votos_2021": 4329, "votos_2024": 4124, "participacion_2021": 60.9, "participacion_2024": 57.8, "delta_participacion": -3.1, "ganador_2021": "Otros (PES+RSP+FXM)", "ganador_2024": "PRI-PRD-UDC", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 1509, "PT-MORENA": 566, "PAN": 191, "PVEM": 0, "MC": 144, "Cand. Independientes": 0, "No registrados": 53, "Otros (PES+RSP+FXM)": 1790}, "bloques_2024": {"PRI-PRD-UDC": 1992, "PT-MORENA": 1322, "PAN": 692, "PVEM": 0, "MC": 16, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Parras", "casillas_2021": 68, "casillas_2024": 67, "lista_2021": 34398, "lista_2024": 34828, "votos_2021": 21589, "votos_2024": 22233, "participacion_2021": 62.8, "participacion_2024": 63.8, "delta_participacion": 1.0, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PT-MORENA", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 7711, "PT-MORENA": 2692, "PAN": 383, "PVEM": 145, "MC": 2661, "Cand. Independientes": 2322, "No registrados": 14, "Otros (PES+RSP+FXM)": 4975}, "bloques_2024": {"PRI-PRD-UDC": 9619, "PT-MORENA": 9637, "PAN": 257, "PVEM": 605, "MC": 1128, "Cand. Independientes": 0, "No registrados": 17, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Piedras Negras", "casillas_2021": 222, "casillas_2024": 242, "lista_2021": 133176, "lista_2024": 145075, "votos_2021": 64642, "votos_2024": 87124, "participacion_2021": 48.5, "participacion_2024": 60.1, "delta_participacion": 11.6, "ganador_2021": "PT-MORENA", "ganador_2024": "PT-MORENA", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 18933, "PT-MORENA": 34136, "PAN": 1249, "PVEM": 584, "MC": 282, "Cand. Independientes": 7486, "No registrados": 66, "Otros (PES+RSP+FXM)": 1077}, "bloques_2024": {"PRI-PRD-UDC": 37022, "PT-MORENA": 42303, "PAN": 745, "PVEM": 1005, "MC": 3176, "Cand. Independientes": 0, "No registrados": 8, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Progreso", "casillas_2021": 6, "casillas_2024": 6, "lista_2021": 2876, "lista_2024": 2998, "votos_2021": 2166, "votos_2024": 2181, "participacion_2021": 75.3, "participacion_2024": 72.7, "delta_participacion": -2.6, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 1770, "PT-MORENA": 271, "PAN": 87, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 1, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 1742, "PT-MORENA": 304, "PAN": 66, "PVEM": 0, "MC": 29, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Ramos Arizpe", "casillas_2021": 122, "casillas_2024": 142, "lista_2021": 72842, "lista_2024": 84328, "votos_2021": 36296, "votos_2024": 48383, "participacion_2021": 49.8, "participacion_2024": 57.4, "delta_participacion": 7.6, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 20882, "PT-MORENA": 9842, "PAN": 2163, "PVEM": 1790, "MC": 356, "Cand. Independientes": 0, "No registrados": 23, "Otros (PES+RSP+FXM)": 540}, "bloques_2024": {"PRI-PRD-UDC": 22427, "PT-MORENA": 16150, "PAN": 1782, "PVEM": 5490, "MC": 1008, "Cand. Independientes": 0, "No registrados": 18, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Sabinas", "casillas_2021": 92, "casillas_2024": 95, "lista_2021": 50789, "lista_2024": 52742, "votos_2021": 29591, "votos_2024": 33421, "participacion_2021": 58.3, "participacion_2024": 63.4, "delta_participacion": 5.1, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PVEM", "alternancia": true, "bloques_2021": {"PRI-PRD-UDC": 11984, "PT-MORENA": 4109, "PAN": 6564, "PVEM": 227, "MC": 4558, "Cand. Independientes": 0, "No registrados": 6, "Otros (PES+RSP+FXM)": 1601}, "bloques_2024": {"PRI-PRD-UDC": 12336, "PT-MORENA": 5006, "PAN": 232, "PVEM": 12440, "MC": 1752, "Cand. Independientes": 540, "No registrados": 5, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Sacramento", "casillas_2021": 4, "casillas_2024": 4, "lista_2021": 1994, "lista_2024": 2077, "votos_2021": 1759, "votos_2024": 1794, "participacion_2021": 88.2, "participacion_2024": 86.4, "delta_participacion": -1.8, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 1605, "PT-MORENA": 0, "PAN": 63, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 74}, "bloques_2024": {"PRI-PRD-UDC": 1005, "PT-MORENA": 220, "PAN": 6, "PVEM": 0, "MC": 527, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Saltillo", "casillas_2021": 1003, "casillas_2024": 1086, "lista_2021": 608791, "lista_2024": 657397, "votos_2021": 322544, "votos_2024": 411619, "participacion_2021": 53.0, "participacion_2024": 62.6, "delta_participacion": 9.6, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 161522, "PT-MORENA": 118343, "PAN": 17759, "PVEM": 9268, "MC": 4982, "Cand. Independientes": 0, "No registrados": 86, "Otros (PES+RSP+FXM)": 3405}, "bloques_2024": {"PRI-PRD-UDC": 179920, "PT-MORENA": 156236, "PAN": 14723, "PVEM": 8419, "MC": 37265, "Cand. Independientes": 0, "No registrados": 151, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "San Buenaventura", "casillas_2021": 33, "casillas_2024": 36, "lista_2021": 18728, "lista_2024": 19603, "votos_2021": 11551, "votos_2024": 13025, "participacion_2021": 61.7, "participacion_2024": 66.4, "delta_participacion": 4.7, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 7087, "PT-MORENA": 2525, "PAN": 876, "PVEM": 198, "MC": 483, "Cand. Independientes": 0, "No registrados": 3, "Otros (PES+RSP+FXM)": 212}, "bloques_2024": {"PRI-PRD-UDC": 7551, "PT-MORENA": 4471, "PAN": 659, "PVEM": 0, "MC": 112, "Cand. Independientes": 0, "No registrados": 8, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "San Juan De Sabinas", "casillas_2021": 63, "casillas_2024": 64, "lista_2021": 34096, "lista_2024": 34990, "votos_2021": 20180, "votos_2024": 22649, "participacion_2021": 59.2, "participacion_2024": 64.7, "delta_participacion": 5.5, "ganador_2021": "PT-MORENA", "ganador_2024": "PT-MORENA", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 7165, "PT-MORENA": 9560, "PAN": 2702, "PVEM": 0, "MC": 290, "Cand. Independientes": 0, "No registrados": 4, "Otros (PES+RSP+FXM)": 165}, "bloques_2024": {"PRI-PRD-UDC": 9279, "PT-MORENA": 12420, "PAN": 124, "PVEM": 90, "MC": 269, "Cand. Independientes": 0, "No registrados": 1, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "San Pedro", "casillas_2021": 137, "casillas_2024": 141, "lista_2021": 74118, "lista_2024": 75934, "votos_2021": 51321, "votos_2024": 53702, "participacion_2021": 69.2, "participacion_2024": 70.7, "delta_participacion": 1.5, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 17820, "PT-MORENA": 7138, "PAN": 10512, "PVEM": 12171, "MC": 392, "Cand. Independientes": 1523, "No registrados": 5, "Otros (PES+RSP+FXM)": 494}, "bloques_2024": {"PRI-PRD-UDC": 20064, "PT-MORENA": 12979, "PAN": 481, "PVEM": 10551, "MC": 283, "Cand. Independientes": 7000, "No registrados": 5, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Sierra Mojada", "casillas_2021": 8, "casillas_2024": 8, "lista_2021": 3730, "lista_2024": 3624, "votos_2021": 2456, "votos_2024": 2153, "participacion_2021": 65.8, "participacion_2024": 59.4, "delta_participacion": -6.4, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 1133, "PT-MORENA": 309, "PAN": 499, "PVEM": 0, "MC": 444, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 49}, "bloques_2024": {"PRI-PRD-UDC": 1007, "PT-MORENA": 585, "PAN": 431, "PVEM": 0, "MC": 77, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Torreon", "casillas_2021": 889, "casillas_2024": 942, "lista_2021": 518649, "lista_2024": 550441, "votos_2021": 311639, "votos_2024": 375258, "participacion_2021": 60.1, "participacion_2024": 68.2, "delta_participacion": 8.1, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 132583, "PT-MORENA": 101459, "PAN": 60574, "PVEM": 2958, "MC": 2619, "Cand. Independientes": 1050, "No registrados": 159, "Otros (PES+RSP+FXM)": 4598}, "bloques_2024": {"PRI-PRD-UDC": 175138, "PT-MORENA": 148839, "PAN": 19473, "PVEM": 9974, "MC": 7723, "Cand. Independientes": 0, "No registrados": 111, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Viesca", "casillas_2021": 33, "casillas_2024": 33, "lista_2021": 15109, "lista_2024": 15470, "votos_2021": 10403, "votos_2024": 11254, "participacion_2021": 68.9, "participacion_2024": 72.7, "delta_participacion": 3.8, "ganador_2021": "PT-MORENA", "ganador_2024": "PT-MORENA", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 4382, "PT-MORENA": 5124, "PAN": 110, "PVEM": 91, "MC": 0, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 513}, "bloques_2024": {"PRI-PRD-UDC": 5029, "PT-MORENA": 5595, "PAN": 50, "PVEM": 111, "MC": 91, "Cand. Independientes": 0, "No registrados": 1, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Villa Union", "casillas_2021": 11, "casillas_2024": 12, "lista_2021": 5239, "lista_2024": 5694, "votos_2021": 3476, "votos_2024": 3607, "participacion_2021": 66.3, "participacion_2024": 63.3, "delta_participacion": -3.0, "ganador_2021": "PRI-PRD-UDC", "ganador_2024": "PRI-PRD-UDC", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 1806, "PT-MORENA": 1504, "PAN": 120, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 0, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 2011, "PT-MORENA": 1450, "PAN": 67, "PVEM": 0, "MC": 0, "Cand. Independientes": 0, "No registrados": 2, "Otros (PES+RSP+FXM)": 0}}, {"nombre": "Zaragoza", "casillas_2021": 22, "casillas_2024": 23, "lista_2021": 10829, "lista_2024": 11467, "votos_2021": 6182, "votos_2024": 6743, "participacion_2021": 57.1, "participacion_2024": 58.8, "delta_participacion": 1.7, "ganador_2021": "PT-MORENA", "ganador_2024": "PT-MORENA", "alternancia": false, "bloques_2021": {"PRI-PRD-UDC": 2086, "PT-MORENA": 2440, "PAN": 704, "PVEM": 0, "MC": 841, "Cand. Independientes": 0, "No registrados": 1, "Otros (PES+RSP+FXM)": 0}, "bloques_2024": {"PRI-PRD-UDC": 2665, "PT-MORENA": 3192, "PAN": 234, "PVEM": 0, "MC": 478, "Cand. Independientes": 0, "No registrados": 1, "Otros (PES+RSP+FXM)": 0}}], "kpi": {"participacion_2021": 57.6, "participacion_2024": 64.6, "votos_2021": 1302465, "votos_2024": 1558479, "lista_2021": 2262052, "lista_2024": 2410806, "casillas_2021": 3903, "casillas_2024": 4156, "nulos_2021": 24348, "nulos_2024": 53885, "alternancia_count": 15, "num_municipios": 38}}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data-json').textContent);
+
+const BLOC_COLORS = {
+  'PRI-PRD-UDC': getCss('--c-pripdudc'),
+  'PT-MORENA': getCss('--c-ptmorena'),
+  'PAN': getCss('--c-pan'),
+  'PVEM': getCss('--c-pvem'),
+  'MC': getCss('--c-mc'),
+  'Cand. Independientes': getCss('--c-ind'),
+  'No registrados': getCss('--c-nr'),
+  'Otros (PES+RSP+FXM)': getCss('--c-otros'),
+};
+function getCss(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+function fmt(n){return n.toLocaleString('es-MX');}
+function fmtPct(n){return (n>0?'+':'')+n.toFixed(1)+' pp';}
+
+// ---- KPIs ----
+const k = DATA.kpi;
+function deltaSpan(v21, v24, suffix, invertColor){
+  const d = v24 - v21;
+  const up = invertColor ? d < 0 : d > 0;
+  const cls = d === 0 ? '' : (up ? 'up' : 'down');
+  const sign = d > 0 ? '+' : '';
+  return `<div class="delta ${cls}">${sign}${typeof suffix==='string' && suffix==='%' ? d.toFixed(1) : fmt(Math.round(d))}${suffix}</div>`;
+}
+const kpiDefs = [
+  {lbl:'Participación', v21:k.participacion_2021, v24:k.participacion_2024, suffix:'%', fmt:v=>v+'%'},
+  {lbl:'Votos totales', v21:k.votos_2021, v24:k.votos_2024, suffix:'', fmt:fmt},
+  {lbl:'Lista nominal', v21:k.lista_2021, v24:k.lista_2024, suffix:'', fmt:fmt},
+  {lbl:'Casillas', v21:k.casillas_2021, v24:k.casillas_2024, suffix:'', fmt:fmt},
+  {lbl:'Municipios con alternancia', v21:null, v24:k.alternancia_count, suffix:'', fmt:v=>v, single:true},
+];
+document.getElementById('kpis').innerHTML = kpiDefs.map(d=>{
+  if(d.single){
+    return `<div class="kpi"><div class="lbl">${d.lbl}</div><div class="rows"><div class="row"><span>${d.fmt(d.v24)} de ${k.num_municipios}</span></div></div></div>`;
+  }
+  return `<div class="kpi">
+    <div class="lbl">${d.lbl}</div>
+    <div class="rows">
+      <div class="row"><span class="y">2021</span><span>${d.fmt(d.v21)}</span></div>
+      <div class="row"><span class="y">2024</span><span>${d.fmt(d.v24)}</span></div>
+    </div>
+    ${deltaSpan(d.v21, d.v24, d.suffix, false)}
+  </div>`;
+}).join('');
+
+// ---- Bloc comparison bars ----
+const maxBloc = Math.max(...DATA.bloc_comparison.map(b=>Math.max(b.pct_2021,b.pct_2024)));
+document.getElementById('cmpList').innerHTML = DATA.bloc_comparison
+  .slice().sort((a,b)=>b.pct_2024-a.pct_2024)
+  .map(b=>{
+    const w21 = (b.pct_2021/maxBloc*100).toFixed(1);
+    const w24 = (b.pct_2024/maxBloc*100).toFixed(1);
+    const color = BLOC_COLORS[b.bloque] || '#999';
+    const deltaCls = b.delta_pct>0?'tag-up':(b.delta_pct<0?'tag-down':'');
+    return `<div class="cmp-row">
+      <div class="cmp-name">${b.bloque}</div>
+      <div class="cmp-bars">
+        <div class="cmp-track"><div class="cmp-fill y21" style="width:${w21}%;background:${color}"></div></div>
+        <div class="cmp-track"><div class="cmp-fill y24" style="width:${w24}%;background:${color}"></div></div>
+      </div>
+      <div class="cmp-nums">
+        <div>2021 · ${b.pct_2021}%</div>
+        <div>2024 · ${b.pct_2024}%</div>
+        <div class="d ${deltaCls}">${fmtPct(b.delta_pct)}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+
+// ---- Line chart: votos por bloque 2021 vs 2024 (estatal o por municipio buscado) ----
+const lineChart = (function(){
+  const svg = document.getElementById('lineSvg');
+  const tip = document.getElementById('lineTip');
+  const card = svg.parentElement;
+  const NS = 'http://www.w3.org/2000/svg';
+  const c21 = getCss('--line21'), c24 = getCss('--line24');
+  // Base: bloques de 2021 (orden original del dataset)
+  const cats = DATA.bloc_comparison.filter(b => b.votos_2021 > 0).map(b => b.bloque);
+  const W = 1100, H = 440, m = {t:30, r:30, b:92, l:78};
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+
+  function draw(v21, v24){
+    svg.innerHTML = '';
+    const maxV = Math.max(...v21, ...v24, 1);
+    const step = Math.pow(10, Math.floor(Math.log10(maxV)));
+    const top = Math.ceil(maxV / (step/2)) * (step/2);
+    const nT = 5, tStep = top / nT;
+    const x = i => m.l + (i + 0.5) * iw / cats.length;
+    const y = v => m.t + ih - (v / top) * ih;
+    function el(n, a, txt){
+      const e = document.createElementNS(NS, n);
+      for (const k in a) e.setAttribute(k, a[k]);
+      if (txt !== undefined) e.textContent = txt;
+      svg.appendChild(e); return e;
+    }
+    for (let i = 0; i <= nT; i++){
+      const v = tStep * i, yy = y(v);
+      el('line', {x1:m.l, x2:W-m.r, y1:yy, y2:yy, stroke:'#D9D2C0', 'stroke-width':1});
+      el('text', {x:m.l-10, y:yy+4, 'text-anchor':'end', 'font-size':11, fill:'#5B5548'}, fmt(Math.round(v)));
+    }
+    el('line', {x1:m.l, x2:m.l, y1:m.t, y2:m.t+ih, stroke:'#1E1B16', 'stroke-width':1.5});
+    el('line', {x1:m.l, x2:W-m.r, y1:m.t+ih, y2:m.t+ih, stroke:'#1E1B16', 'stroke-width':1.5});
+    el('text', {transform:`translate(16 ${m.t+ih/2}) rotate(-90)`, 'text-anchor':'middle', 'font-size':11, fill:'#5B5548', 'letter-spacing':'.08em'}, 'VOTOS');
+    cats.forEach((c, i) => {
+      const t = el('text', {x:x(i), y:m.t+ih+22, 'text-anchor':'middle', 'font-size':11.5, fill:'#1E1B16', 'font-weight':600});
+      const parts = c.length > 12 ? c.split(/(?<=-)|\s+/).filter(Boolean) : [c];
+      let lines = [], cur = '';
+      parts.forEach(p => { if ((cur + p).length > 13 && cur){ lines.push(cur.trim()); cur = p + (p.endsWith('-')?'':' '); } else cur += p + (p.endsWith('-')?'':' '); });
+      if (cur.trim()) lines.push(cur.trim());
+      lines.forEach((ln, j) => { const ts = document.createElementNS(NS, 'tspan'); ts.setAttribute('x', x(i)); ts.setAttribute('dy', j === 0 ? 0 : 14); ts.textContent = ln; t.appendChild(ts); });
+    });
+    const path = vals => vals.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+    el('path', {d:path(v21), fill:'none', stroke:c21, 'stroke-width':2.6, 'stroke-linejoin':'round'});
+    el('path', {d:path(v24), fill:'none', stroke:c24, 'stroke-width':2.6, 'stroke-linejoin':'round'});
+    function showTip(i, ev){
+      const d = v24[i] - v21[i], sg = d > 0 ? '+' : '';
+      tip.innerHTML = `<b>${cats[i]}</b><br><span style="color:#8fe39b">2021:</span> ${fmt(v21[i])} votos<br><span style="color:#ff9a9a">2024:</span> ${fmt(v24[i])} votos<br>Δ ${sg}${fmt(d)}`;
+      const r = card.getBoundingClientRect();
+      let lx = ev.clientX - r.left + 14; const ly = ev.clientY - r.top - 10;
+      tip.style.opacity = 1;
+      if (lx + tip.offsetWidth > r.width - 6) lx = ev.clientX - r.left - tip.offsetWidth - 14;
+      tip.style.left = lx + 'px'; tip.style.top = ly + 'px';
+    }
+    [[v21, c21], [v24, c24]].forEach(([vals, col]) => {
+      vals.forEach((v, i) => {
+        const dot = el('circle', {cx:x(i), cy:y(v), r:5.5, fill:'#FFFDF8', stroke:col, 'stroke-width':2.6, style:'cursor:pointer'});
+        dot.addEventListener('mousemove', ev => showTip(i, ev));
+        dot.addEventListener('mouseleave', () => tip.style.opacity = 0);
+      });
+    });
+  }
+
+  const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+  const note = document.getElementById('lineNote');
+  const baseNote = 'Cada punto es el total de votos del bloque. El eje horizontal toma los bloques de 2021 como base; si un bloque no tuvo votos en 2024 aparece en 0.';
+
+  function update(){
+    const q = norm(document.getElementById('search').value);
+    let mun = null, part = [];
+    if (q){
+      const exact = DATA.municipios.filter(m => norm(m.nombre) === q);
+      part = DATA.municipios.filter(m => norm(m.nombre).includes(q));
+      mun = exact.length === 1 ? exact[0] : (part.length === 1 ? part[0] : null);
+    }
+    if (mun){
+      draw(cats.map(c => mun.bloques_2021[c] || 0), cats.map(c => mun.bloques_2024[c] || 0));
+      note.innerHTML = baseNote + ' <b>Mostrando únicamente: ' + mun.nombre + '.</b>';
+    } else {
+      const byB = {}; DATA.bloc_comparison.forEach(b => byB[b.bloque] = b);
+      draw(cats.map(c => byB[c].votos_2021), cats.map(c => byB[c].votos_2024 || 0));
+      note.innerHTML = baseNote + ' <b>Mostrando el total estatal</b>' + (part.length > 1
+        ? ': la búsqueda coincide con ' + part.length + ' municipios; escribe el nombre completo de uno para ver solo ese municipio.'
+        : '.');
+    }
+  }
+  document.getElementById('search').addEventListener('input', update);
+  update();
+  return {update};
+})();
+
+// ---- Alternancia grid ----
+const altMuns = DATA.municipios.filter(m=>m.alternancia);
+document.getElementById('alt-note').textContent =
+  `${altMuns.length} de ${k.num_municipios} municipios cambiaron de bloque ganador entre 2021 y 2024.`;
+document.getElementById('altGrid').innerHTML = altMuns.map(m=>`
+  <div class="alt-cell" data-mun="${m.nombre}">
+    <div class="an">${m.nombre}</div>
+    <div class="flow">
+      <span class="swatch" style="background:${BLOC_COLORS[m.ganador_2021]}"></span>${m.ganador_2021}
+      <span>→</span>
+      <span class="swatch" style="background:${BLOC_COLORS[m.ganador_2024]}"></span>${m.ganador_2024}
+    </div>
+  </div>
+`).join('');
+
+// ---- Table ----
+const columns = [
+  {key:'nombre', label:'Municipio', type:'str'},
+  {key:'participacion_2021', label:'Part. 21', type:'num'},
+  {key:'participacion_2024', label:'Part. 24', type:'num'},
+  {key:'delta_participacion', label:'Δ Part.', type:'num'},
+  {key:'votos_2021', label:'Votos 21', type:'num'},
+  {key:'votos_2024', label:'Votos 24', type:'num'},
+  {key:'ganador_2021', label:'Ganador 21', type:'str'},
+  {key:'ganador_2024', label:'Ganador 24', type:'str'},
+];
+document.getElementById('theadRow').innerHTML = columns.map(c=>
+  `<th class="${c.type==='num'?'num':''}" data-key="${c.key}">${c.label}</th>`
+).join('');
+
+let sortKey = 'delta_participacion', sortDir = -1;
+
+function renderTable(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  let rows = DATA.municipios.filter(m=>m.nombre.toLowerCase().includes(q));
+  rows.sort((a,b)=>{
+    let va=a[sortKey], vb=b[sortKey];
+    if(typeof va === 'string') return va.localeCompare(vb)*sortDir;
+    return (va-vb)*sortDir;
+  });
+  document.getElementById('tbody').innerHTML = rows.map(m=>{
+    const dCls = m.delta_participacion>0?'tag-up':(m.delta_participacion<0?'tag-down':'');
+    return `<tr>
+      <td>${m.nombre}${m.alternancia?' <span title="Alternancia" style="color:var(--gold);">★</span>':''}</td>
+      <td class="num">${m.participacion_2021}%</td>
+      <td class="num">${m.participacion_2024}%</td>
+      <td class="num ${dCls}">${fmtPct(m.delta_participacion)}</td>
+      <td class="num">${fmt(m.votos_2021)}</td>
+      <td class="num">${fmt(m.votos_2024)}</td>
+      <td><span class="pill" style="background:${BLOC_COLORS[m.ganador_2021]}">${m.ganador_2021}</span></td>
+      <td><span class="pill" style="background:${BLOC_COLORS[m.ganador_2024]}">${m.ganador_2024}</span></td>
+    </tr>`;
+  }).join('');
+}
+
+document.getElementById('search').addEventListener('input', renderTable);
+document.querySelectorAll('#theadRow th').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const key = th.dataset.key;
+    if(sortKey===key){sortDir*=-1;} else {sortKey=key; sortDir = key==='nombre'?1:-1;}
+    renderTable();
+  });
+});
+
+renderTable();
+</script>
+<script>
+// Contador local de aperturas: se guarda en este navegador y equipo (no se comparte con otras computadoras)
+(function(){
+  var el = document.getElementById('openCounter'), K = 'dash_comparativo_ayuntamientos_2021_2024_aperturas';
+  try {
+    var d = JSON.parse(localStorage.getItem(K) || '{}');
+    var prev = d.ultima || null;
+    d.total = (d.total || 0) + 1; d.ultima = new Date().toISOString();
+    localStorage.setItem(K, JSON.stringify(d));
+    var fmtF = function(i){ return new Date(i).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'}); };
+    el.textContent = 'Aperturas en este equipo: ' + d.total.toLocaleString('es-MX') + (prev ? ' · apertura anterior: ' + fmtF(prev) : ' · primera apertura');
+  } catch(e){ el.textContent = ''; }
+})();
+</script>
+<!-- GoatCounter: conteo global de aperturas (requiere internet). Ruta fija y allow_local para que cuente al abrirse desde archivo/USB -->
+<script data-goatcounter="https://juanalba.goatcounter.com/count"
+        data-goatcounter-settings='{"allow_local": true, "path": "/comparativo_ayuntamientos_2021_2024", "title": "Comparativo Ayuntamientos 2021-2024"}'
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
